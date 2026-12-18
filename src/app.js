@@ -4,9 +4,16 @@ const app = express();
 
 // rerquest handler
 
-app.get("/user", (req,res)=>{
+// for dynamic 
+app.get("/user/:userId/:name/:password", (req,res)=>{
+    console.log(req.params)
     res.send({firstname:"Nausad",lastName:"Mondal"});
 });
+
+// app.get("/user", (req,res)=>{
+//     console.log(req.query)
+//     res.send({firstname:"Nausad",lastName:"Mondal"});
+// });
 
 app.post("/user",(req,res)=>{
     console.log(req.body);
