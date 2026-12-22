@@ -1,35 +1,23 @@
 const express = require("express");
+const { adminAuth,userAuth } = require("./middlewares/auth");
 
 const app = express();
 
-// rerquest handler
+// handle the auth middleware for all get put post requests
 
-app.get("/user",
-    (req,res,next)=>{
-    console.log("handling the route user1 !!")
-    // res.send("first response")
-    next()
-    },
-    (req,res,next)=>{
-        console.log("handling route 2");
-        // res.send("response 2")
-        next()
-    },
-    (req,res,next) => {
-        console.log("route handle 3");
-        // res.send("response 3")
-        next()
-    },
-    (req,res,next) => {
-        console.log("route handle 4");
-        res.send("response 4")
-    },
-    
+app.use("/admin",adminAuth)
 
+app.get("/user",userAuth,(req,res)=>{
+    res.send("All data sent")
+})
 
-),
+app.get("/admin/getAllData",(req,res,next)=>{
 
-
+    res.send("All data sent")
+})
+app.get("/admin/deleteAllUser",(req,res,next)=>{
+    res.send("deleted all user")
+})
 app.listen(7777,()=>{
     console.log("server in run sucessfully on port 7777....")
 })
