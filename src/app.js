@@ -26,3 +26,5 @@ app.use("/",(err,req,res)=>{
 app.listen(7777,()=>{
     console.log("server in run sucessfully on port 7777....")
 })
+
+// URI="mongodb+srv://nausad1234:lHrTbrvjHpQ3U19K@cluster0.pxmb9s5.mongodb.net/"
