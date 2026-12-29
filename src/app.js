@@ -3,7 +3,7 @@ const connnectDB  = require("./config/database")
 const app = express();
 const User = require("./models/user")
 
-app.use(express.json())
+app.use(express.json());
 
 
 app.post("/signup", async(req,res)=>{
@@ -18,6 +18,78 @@ app.post("/signup", async(req,res)=>{
         res.status(400).send("Error saving the user " + err.message);
     }
     
+});
+
+
+// get user by email
+app.get("/user",async(req,res)=>{
+    const useremail = req.body.emailId
+    console.log(useremail)
+    try{
+        const user = await User.findOne({emailId:useremail})
+       
+        if(!user){
+            res.status(400).send("User not found")
+        }
+        else{
+            res.send(user)
+        }
+        //const user await User.find({emailId:useremail});
+        // if(user.length=== 0){
+        //     res.status(400).send("User not foud");
+        // }
+        // else{
+        //     res.send(user)
+        // }
+
+    }catch(err){
+        res.status(400).send("Something went wrong!!!")
+
+    }
+});
+
+// delete a user from database
+app.delete("/user",async(req,res)=>{
+    const userId = req.body.userId;
+    try{
+        // const user = await User.findByIdAndDelete(_id:userId);
+        const user = await User.findByIdAndDelete(userId);
+        res.send("User deleted successfully..")
+
+    }catch(err){
+        res.status(400).send("Something went wrong")
+
+    }
+
+});
+// get all user from database
+app.get("/feed",async(req,res)=>{
+    try{
+        const users  = await User.find({});
+        res.send(users);
+
+    }catch(err){
+        res.status(400).send("Something went wrong !!!");
+
+    }
+
+})
+
+// update data of the user
+
+app.patch("/user",async(req,res)=>{
+    const userId = req.body.userId;
+    const data = req.body;
+    try{
+        const user = await User.findByIdAndUpdate({_id:userId},data);
+        console.log(user);
+        res.send("User updated Sucessfully..")
+
+    }catch(err){
+          res.status(400).send("Something went wrong !!!");        
+    }
+
+
 });
 
 
